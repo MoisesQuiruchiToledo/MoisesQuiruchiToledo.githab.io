@@ -1,0 +1,214 @@
+/* ✅ Reset moderno */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* ✅ Fondo eléctrico adaptativo */
+body {
+  background: radial-gradient(circle at center, #001, #000);
+  overflow-x: hidden;
+  color: #00eaff;
+  min-height: 100vh;
+}
+
+/* ✅ Fondo del colegio con opacidad futurista */
+.fondo {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  top: 0; left: 0;
+  object-fit: cover;
+  z-index: -1;
+  filter: blur(3px);
+}
+
+/* ✅ Contenedor principal flexible */
+.container {
+  width: 95%;
+  max-width: 1400px;
+  margin: auto;
+  padding-top: 20px;
+}
+
+/* ✅ ESCUDO con resplandor y tamaño adaptable */
+/* Escudo en esquina superior derecha con neón tricolor seguro */
+.escudos {
+  position: fixed;
+  top: 10px; /* distancia desde arriba */
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /* pone uno a la izquierda y otro a la derecha */
+  padding: 0 20px; /* espacio desde los bordes */
+  pointer-events: none; /* para que los escudos no interfieran con clicks en los botones */
+}
+
+.escudo {
+  width: 500px;
+  height: auto;
+  filter: drop-shadow(0 0 25px red)
+          drop-shadow(0 0 35px white)
+          drop-shadow(0 0 45px blue);
+}
+
+
+
+/* Animación de pulso neón tricolor (usa varias capas de sombra) */
+@keyframes pulsoEscudoNeon {
+  0% {
+    filter: drop-shadow(0 0 5px red)
+            drop-shadow(0 0 5px white)
+            drop-shadow(0 0 5px blue);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px red)
+            drop-shadow(0 0 15px white)
+            drop-shadow(0 0 15px blue);
+  }
+  100% {
+    filter: drop-shadow(0 0 5px red)
+            drop-shadow(0 0 5px white)
+            drop-shadow(0 0 5px blue);
+  }
+}
+
+/* Animación de levitación */
+@keyframes levitar {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* Ajustes para móviles */
+@media screen and (max-width: 768px) {
+  .escudo img {
+    width: 60px;
+  }
+}
+
+
+/* ✅ BOTONES neon futurista y adaptables */
+.botones {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.btn {
+  font-size: 30px;           /* tamaño del texto */
+  padding: 20px 40px;        /* espacio dentro del botón */
+  border-radius: 12px;       /* esquinas redondeadas */
+  background: black;          /* fondo oscuro para resaltar el neon */
+  color: white;               /* texto */
+  border: none;
+  cursor: pointer;
+  text-shadow: 
+      0 0 5px red,
+      0 0 10px white,
+      0 0 15px blue;
+  box-shadow: 
+      0 0 10px red,
+      0 0 20px white,
+      0 0 30px blue;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  text-shadow: 
+      0 0 10px red,
+      0 0 20px white,
+      0 0 30px blue;
+  box-shadow: 
+      0 0 15px red,
+      0 0 30px white,
+      0 0 45px blue;
+}
+
+
+/* ✅ LEMA estilo holograma y adaptable */
+.lema {
+  margin-top: 60px;
+  text-align: center;
+}
+.lema-content div {
+  font-size: clamp(18px, 2.5vw, 32px); /* adaptable */
+  font-weight: bold;
+  text-shadow: 0 0 10px #00eaff, 0 0 20px #00ffff;
+  animation: brilloTexto 3s infinite alternate;
+}
+@keyframes brilloTexto {
+  from { text-shadow: 0 0 10px #00eaff; }
+  to   { text-shadow: 0 0 25px #00ffff, 0 0 40px #00eaff; }
+}
+
+/* ✅ Modales cristal futurista y adaptativos */
+.modal {
+  display: none;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+.modal-content {
+  width: 90%;
+  max-width: 600px;
+  background: rgba(0, 30, 40, 0.9);
+  border: 2px solid #00eaff;
+  padding: 25px;
+  border-radius: 18px;
+  color: #00eaff;
+  box-shadow: 0 0 30px #00eaff;
+  animation: abrirModal .3s ease;
+}
+@keyframes abrirModal {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ✅ Botón cerrar futurista */
+.close-btn {
+  background: transparent;
+  border: 2px solid #ff0055;
+  color: #ff0055;
+  padding: 7px 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-weight: bold;
+}
+.close-btn:hover {
+  background: #ff0055;
+  color: white;
+  box-shadow: 0px 0px 25px #ff0055;
+}
+
+/* ✅ Three.js canvas responsivo */
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ✅ Ajustes para móviles */
+@media screen and (max-width: 768px) {
+  .botones {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .escudo img {
+    width: 35%;
+  }
+  .lema-content div {
+    font-size: clamp(16px, 4vw, 28px);
+  }
+}
+
+
+
+
